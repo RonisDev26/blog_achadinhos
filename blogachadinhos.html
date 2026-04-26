@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Radar de Ofertas</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* BASE */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #0d0d0d;
+  color: #fff;
+}
+
+/* HEADER */
+.header {
+  background: #000;
+  padding: 15px;
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+}
+
+.menu-btn {
+  position: absolute;
+  left: 20px;
+  font-size: 22px;
+  color: #ffc107;
+  cursor: pointer;
+}
+
+.logo {
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+  color: #ffc107;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  left: -250px;
+  width: 250px;
+  height: 100%;
+  background: #1f1f1f;
+  padding: 20px;
+  transition: 0.3s;
+  z-index: 2000;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar a {
+  display: block;
+  color: #ffc107;
+  margin: 10px 0;
+  text-decoration: none;
+}
+
+/* CONTEÚDO */
+.content {
+  flex: 1;
+  margin-top: 90px;
+  padding: 20px;
+}
+
+/* CARD PRODUTO */
+.product-card {
+  background: #fff;
+  color: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+/* LINK NO CARD INTEIRO */
+.product-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.price {
+  color: green;
+  font-weight: bold;
+}
+
+/* BOTÃO */
+.btn-buy {
+  background: #ffc107;
+  border: none;
+  font-weight: bold;
+}
+
+/* CARROSSEL */
+.carousel-item .card {
+  margin: 5px;
+}
+
+/* FOOTER */
+footer {
+  background: #000;
+  text-align: center;
+  padding: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR ONDE VOU COLOCAR O MENU -->
+<div class="sidebar" id="sidebar">
+  <h5>Menu</h5>
+  <a href="#">Mercado Livre</a>
+  <a href="#">Amazon</a>
+  <a href="#">Shopee</a>
+</div>
+
+<!-- HEADER -->
+<div class="header text-center">
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  <div class="logo">Radar de Ofertas</div>
+</div>
+
+<!-- PRODUTOS PRINCIPAIS -->
+<div class="content">
+
+<h3>🔥 Tecnologia em Alta</h3>
+
+<div class="row">
+
+<!-- PRODUTO (CLICÁVEL INTEIRO) -->
+<div class="row">
+
+  <!-- PRODUTO 1 -->
+  <div class="col-6 col-md-4 col-lg-3">
+    <a href="https://meli.la/1T32TwV" target="_blank" class="product-link">
+      <div class="product-card">
+        <img src="https://http2.mlstatic.com/D_NQ_NP_2X_682821-MLA101424826295_122025-F.webp" class="img-thumbnail" alt="Cadeira De Escritório">
+        <div class="p-3">
+          <h5>Cadeira Gamer Nitro</h5>
+          <p>Cadeira De Escritório Gamer Nitro Ergonômica Estofado Couro Sintético Reclinável Altura Ajustável Apoio Para Pés Cor Preto Luvinco</p>
+          <p class="price">R$ 578</p>
+          <button type="button" class="btn btn-buy position-relative">
+            Ver Oferta
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-black">
+              35% OFF
+            </span>
+          </button>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- PRODUTO 2 -->
+  <div class="col-6 col-md-4 col-lg-3">
+    <a href="https://meli.la/17HfKTo" target="_blank" class="product-link">
+      <div class="product-card">
+        <img src="https://http2.mlstatic.com/D_NQ_NP_2X_723362-MLA100493402087_122025-F.webp" class="img-thumbnail" alt="Fone de Ouvido Sem Fio Olafvi">
+        <div class="p-3">
+          <h5>Fone de Ouvido Sem Fio Olafvi</h5>
+          <p>Captain 780 Gaming Bluetooth 5.3 PS5 PC</p>
+          <p class="price">R$ 275,71</p>
+          <button type="button" class="btn btn-buy position-relative">
+            Ver Oferta
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-black">
+              11% OFF
+            </span>
+          </button>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- PRODUTO 3 -->
+  <div class="col-6 col-md-4 col-lg-3">
+    <a href="https://meli.la/2ZkpNvx" target="_blank" class="product-link">
+      <div class="product-card">
+        <img src="https://http2.mlstatic.com/D_NQ_NP_2X_840134-MLA99989589639_112025-F.webp" class="img-thumbnail" alt="Notebook Gamer Acer Nitro">
+        <div class="p-3">
+          <h5>Notebook Gamer Acer Nitro</h5>
+          <p>Notebook Gamer Acer Nitro V15 ANV15-52-737P Intel® Core™ i7-13620H 13ªG 16GB RAM 512GB SSD RTX4050 FHD 15.6”</p>
+          <p class="price">R$ 6.399,99</p>
+          <button type="button" class="btn btn-buy position-relative">
+            Ver Oferta
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-black">
+              28% OFF
+            </span>
+          </button>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- PRODUTO 4 -->
+  <div class="col-6 col-md-4 col-lg-3">
+    <a href="https://meli.la/2ZkpNvx" target="_blank" class="product-link">
+      <div class="product-card">
+        <img src="https://http2.mlstatic.com/D_NQ_NP_2X_801430-MLB100759074463_122025-F.webp" class="img-thumbnail" alt="Pc Gamer Completo">
+        <div class="p-3">
+          <h5>Pc Gamer Completo</h5>
+          <p>I5 240gb+500gb Nvidia Gt730 + Monitor + Cadeira Gamer!</p>
+          <p class="price">R$ 2.627,84</p>
+          <button type="button" class="btn btn-buy position-relative">
+            Ver Oferta
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-black">
+              21% OFF
+            </span>
+          </button>
+        </div>
+      </div>
+    </a>
+  </div>
+
+</div>
+      
+
+    </div>
+  </a>
+
+</div>
+
+<!-- AQUI VAI SER O CARROSSEL MEU CHAPA -->
+<h3 class="mt-5">🔥 Mais Ofertas</h3>
+
+<div id="carouselProdutos" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+
+<div class="carousel-inner">
+
+<!-- SLIDE -->
+<div class="carousel-item active">
+  <div class="row g-2">
+
+    <!-- PRODUTOS -->
+    <div class="col-6 col-md-2">
+      <a href="https://meli.la/2UMJjH1" target="_blank" class="product-link">
+        <div class="carousel-product">
+          <img src="https://http2.mlstatic.com/D_NQ_NP_2X_869466-MLA100026509347_122025-F.webp" class="img-thumbnail">
+          <div class="p-2">
+            <small>Mouse Vertical Ergonômico Sem Fio Recarregável Bluetooth e USB 2.4G | RGB, Silencioso</small>
+            <p class="price">R$ 57,90</p>
+            <span class="position-center translate-middle badge rounded-pill bg-black">
+              21% OFF
+            </span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <a href="https://meli.la/1C8ArK8" target="_blank" class="product-link">
+        <div class="carousel-product">
+          <img src="https://http2.mlstatic.com/D_NQ_NP_2X_633102-MLB98117883433_112025-F.webp" class="img-thumbnail" alt="Teclado Gamer">
+          <div class="p-2">
+            <small>Teclado Gamer Semi Mecânico Led Rgb Abnt2 Usb Pc</small>
+            <p class="price">R$ 49,90</p>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <a href="https://meli.la/2k3giUY" target="_blank" class="product-link">
+        <div class="carousel-product">
+          <img src="https://http2.mlstatic.com/D_NQ_NP_2X_620666-MLA99358430476_112025-F.webp" class="img-thumbnail" alt="Suporte Headset">
+          <div class="p-2">
+            <small>Suporte Headset Headphone Gamer Sculpy C1 Preto Mesa Fones Grandes Pés Silicone</small>
+            <p class="price">R$ 39,69</p>
+            <span class="position-center translate-middle badge rounded-pill bg-black">
+              28% OFF
+            </span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <a href="https://meli.la/1wkoHv8" target="_blank" class="product-link">
+        <div class="carousel-product">
+          <img src="https://http2.mlstatic.com/D_Q_NP_631287-MLA99840896651_112025-F.webp" class="img-thumbnail" alt="Suporte Headset">
+          <div class="p-2">
+            <small>Base Suporte Articulado Dobrável para Notbook</small>
+            <p class="price">R$ 26,90</p>
+            <span class="position-center translate-middle badge rounded-pill bg-black">
+              22% OFF
+            </span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<!-- RODAPÉ -->
+<footer>
+  <p>© 2026 Radar de Ofertas</p>
+
+  <div>
+<a href="https://www.instagram.com/sherlock_ronis/" target="_blank">
+  <i class="fab fa-instagram"></i>
+</a>
+
+<a href="https://facebook.com/seuusuario" target="_blank">
+  <i class="fab fa-facebook"></i>
+</a>
+
+<a href="https://www.tiktok.com/@ronis.soares7" target="_blank">
+  <i class="fab fa-tiktok"></i>
+</a>
+  </div>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+function toggleMenu() {
+  document.getElementById("sidebar").classList.toggle("active");
+}
+
+document.addEventListener("click", function(event) {
+  let sidebar = document.getElementById("sidebar");
+  if (!sidebar.contains(event.target) && !event.target.classList.contains("menu-btn")) {
+    sidebar.classList.remove("active");
+  }
+});
+</script>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
